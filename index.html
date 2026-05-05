@@ -1,0 +1,113 @@
+<html>
+
+<center>
+    <h1>Movimiento de robot</h1>
+    <input type="text" id="pasos">
+    <br><button onclick="calcular()" id="calcular">Calcular</button>
+    <hr>
+    <h1>Ejercicio 2</h1>
+    <input type="text" id="cadenaNumeros">
+    <br><button onclick="sumaNumeros()" id="calcular2">Calcular</button>
+    <hr>
+    <h1>Figuras Geometricas</h1>
+    <input type="text" id="cadenaFiguras">
+    <br><button onclick="figurasGeometricas()" id="calcular3">Calcular</button>
+    <br><button onclick="limpiar()" id="limpiar">limpiar</button>
+</center>
+<script>
+
+
+
+function calcular (){
+var  posicion = [0,0]
+var movimientos = document.getElementById("pasos").value
+var direccion = "norte"
+var listaMovimientos = movimientos.split(",")
+
+listaMovimientos.forEach(element => {
+    element = parseInt(element)
+    if(direccion == "norte"){
+        posicion[1] = posicion[1]+element
+        direccion = "este"
+    }else if (direccion == "este"){
+        posicion[0] = posicion[0]+element
+        direccion = "sur"
+    }else if (direccion == "sur"){
+        posicion[1] = posicion[1]-element
+        direccion = "oeste"
+    }else if (direccion == "oeste"){
+        posicion[0] = posicion[0]-element
+        direccion = "norte"
+    }
+});
+
+alert("El resultado es:"+posicion)
+}
+
+
+
+
+
+
+function sumaNumeros() {
+    var numeros = document.getElementById("cadenaNumeros").value;
+    var lista = numeros.split(",").map(n => parseInt(n));
+    var N = lista[0];
+    var M = lista[1];
+    var arr = lista.slice(2, 2 + M);
+
+
+
+    for (let i = 0; i < arr.length; i++) {
+        for (let j = i + 1; j < arr.length; j++) {
+            if (arr[i] + arr[j] === N) {
+                alert("1 " + arr[i] + "," + arr[j]);
+                return;
+            }
+        }
+    }
+
+    alert("0");
+}
+
+
+
+function figurasGeometricas() {
+var lados = document.getElementById("cadenaFiguras").value;
+lados = lados.replace(/[()]/g, "");
+var lista = lados.split(",").map(n => parseInt(n.trim()));
+let figuras = [];
+let cuadrado = 0
+let rectangulo = 0
+let otrasFiguras = 0
+
+
+    for (let i = 0; i < lista.length; i += 4) {
+         let figura = lista.slice(i, i + 4);
+        figuras.push(figura);
+         let [a, b, c, d] = figura;
+        if(a === b && b === c && c ===d){
+            cuadrado++
+            
+        } else if (a === c && b === d){
+            rectangulo++
+        } else {
+            otrasFiguras++
+        }
+    }
+
+    alert("Cuadrados: "+ cuadrado+ " Rectangulos:  "+ rectangulo+ " Otras Figuras: " +otrasFiguras);
+
+
+}
+
+function limpiar() {
+    document.getElementById("pasos").value = "";
+    document.getElementById("cadenaNumeros").value = "";
+    document.getElementById("cadenaFiguras").value = "";
+}
+
+
+</script>
+
+</html>
